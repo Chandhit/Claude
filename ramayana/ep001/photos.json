@@ -1,9 +1,42 @@
 {
  "grade": "natural",
  "photos": [
-  {"id": "P01", "kind": "painting", "commons": "File:Ayodhya celebrates the birth of Rama and his brothers.jpg"},
-  {"id": "P02", "kind": "painting", "commons": "File:Birth of Rama, by Keshava Khurd from the Mughal Imperial Ramayana.webp"},
-  {"id": "P03", "kind": "painting", "commons": "File:Birth of Bharata, Lakshmana, and Shatrughna, Folio from a Ramayana (Adventures of Rama) LACMA M.83.105.13.jpg"}
+  {
+   "id": "P01",
+   "kind": "painting",
+   "commons": "File:Ayodhya celebrates the birth of Rama and his brothers.jpg",
+   "file": "P01_Ayodhya_celebrates_the_birth_of_Rama_and_his_bro.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Ayodhya_celebrates_the_birth_of_Rama_and_his_brothers.jpg",
+   "credit": "anonymous",
+   "license": "Public domain",
+   "license_url": "",
+   "date": "1650-1660",
+   "license_ok": true
+  },
+  {
+   "id": "P02",
+   "kind": "painting",
+   "commons": "File:Birth of Rama, by Keshava Khurd from the Mughal Imperial Ramayana.webp",
+   "file": "P02_Birth_of_Rama_by_Keshava_Khurd_from_the_Mughal_I.webp",
+   "source": "https://commons.wikimedia.org/wiki/File:Birth_of_Rama,_by_Keshava_Khurd_from_the_Mughal_Imperial_Ramayana.webp",
+   "credit": "Keshava Khurd",
+   "license": "Public domain",
+   "license_url": "",
+   "date": "Mughal Ara",
+   "license_ok": true
+  },
+  {
+   "id": "P03",
+   "kind": "painting",
+   "commons": "File:Birth of Bharata, Lakshmana, and Shatrughna, Folio from a Ramayana (Adventures of Rama) LACMA M.83.105.13.jpg",
+   "file": "P03_Birth_of_Bharata_Lakshmana_and_Shatrughna_Folio_.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Birth_of_Bharata,_Lakshmana,_and_Shatrughna,_Folio_from_a_Ramayana_(Adventures_of_Rama)_LACMA_M.83.105.13.jpg",
+   "credit": "Image: http://collections.lacma.org/sites/default/files/remote_images/piction/ma-31968584-O3.jpg\nGallery: http://collections.lacma.org/node/247395 archive copy at the Wayback Machine",
+   "license": "Public domain",
+   "license_url": "",
+   "date": "between 1634 and 1650date QS:P571,+1650-00-00T00:00:00Z/7,P1319,+1634-00-00T00:00:00Z/9,P1326,+1650-00-00T00:00:00Z/9",
+   "license_ok": true
+  }
  ],
  "recreations": []
 }
