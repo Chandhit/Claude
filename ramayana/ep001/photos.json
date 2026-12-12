@@ -1,0 +1,9 @@
+{
+ "grade": "natural",
+ "photos": [
+  {"id": "P01", "kind": "painting", "commons": "File:Ayodhya celebrates the birth of Rama and his brothers.jpg"},
+  {"id": "P02", "kind": "painting", "commons": "File:Birth of Rama, by Keshava Khurd from the Mughal Imperial Ramayana.webp"},
+  {"id": "P03", "kind": "painting", "commons": "File:Birth of Bharata, Lakshmana, and Shatrughna, Folio from a Ramayana (Adventures of Rama) LACMA M.83.105.13.jpg"}
+ ],
+ "recreations": []
+}

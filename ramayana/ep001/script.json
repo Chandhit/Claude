@@ -1,0 +1,76 @@
+{
+ "title": "Ramayana for Kids · Episode 1: The King's Wish",
+ "takes": [
+  {"take": "T01_hook", "lines": [
+   {"id": 1, "text": "Long ago, there was a shining city called Ayodhya.",
+    "spoken": "Long ago, there was a shining city called Ayodhya.",
+    "hero": "painting P01 (Ayodhya celebrating), wide", "typed": "AYODHYA"},
+   {"id": 2, "text": "Its king had gold, elephants, and a kingdom full of happy people.",
+    "spoken": "Its king had gold, elephants, and a kingdom full of happy people.",
+    "hero": "painting P01, push in on the crowd", "typed": ""},
+   {"id": 3, "text": "But King Dasharatha was sad.",
+    "spoken": "But King Dasharatha was sad.",
+    "hero": "card: the king's name, set big", "typed": "KING DASHARATHA", "gap_after": 0.8},
+   {"id": 4, "text": "This is the story of the Ramayana.",
+    "spoken": "This is the story of the Ramayana.",
+    "hero": "series title card", "typed": "RAMAYANA · EPISODE 1", "gap_after": 1.0}
+  ]},
+  {"take": "T02_wish", "lines": [
+   {"id": 5, "text": "The king and his three queens had no children.",
+    "spoken": "The king and his three queens had no children.",
+    "hero": "three name cards in a row", "typed": "KAUSALYA · KAIKEYI · SUMITRA"},
+   {"id": 6, "text": "So he held a great fire ceremony, and prayed with all his heart.",
+    "spoken": "So he held a great fire ceremony, and prayed with all his heart.",
+    "hero": "fire card, flames draw on", "typed": "THE GREAT YAJNA"},
+   {"id": 7, "text": "From the flames rose a glowing figure, holding a golden bowl.",
+    "spoken": "From the flames rose a glowing figure, holding a golden bowl.",
+    "hero": "golden bowl card glows on 'bowl'", "typed": ""},
+   {"id": 8, "text": "Inside was sweet, magical payasam.",
+    "spoken": "Inside was sweet, magical paa-ya-sum.",
+    "hero": "bowl card, label lands on 'payasam'", "typed": "PAYASAM"},
+   {"id": 9, "text": "The king shared it with his three queens.",
+    "spoken": "The king shared it with his three queens.",
+    "hero": "arrows from the bowl to the three queen cards", "typed": ""}
+  ]},
+  {"take": "T03_birth", "lines": [
+   {"id": 10, "text": "And soon, the palace was filled with happy baby cries!",
+    "spoken": "And soon, the palace was filled with happy baby cries!",
+    "hero": "painting P02 (Birth of Rama)", "typed": ""},
+   {"id": 11, "text": "Queen Kausalya had a son named Rama.",
+    "spoken": "Queen Kausalya had a son named Rama.",
+    "hero": "P02, label on 'Rama'", "typed": "RAMA"},
+   {"id": 12, "text": "Queen Kaikeyi had a son named Bharata.",
+    "spoken": "Queen Kaikeyi had a son named Bharata.",
+    "hero": "name card on 'Bharata'", "typed": "BHARATA"},
+   {"id": 13, "text": "And Queen Sumitra had twins, Lakshmana and Shatrughna.",
+    "spoken": "And Queen Sumitra had twins, Lakshmana and Shatrughna.",
+    "hero": "painting P03 (birth of the three brothers), labels on each name", "typed": "LAKSHMANA · SHATRUGHNA"},
+   {"id": 14, "text": "Four little princes!",
+    "spoken": "Four little princes!",
+    "hero": "counter rolls up to 4", "typed": "4 PRINCES"},
+   {"id": 15, "text": "All of Ayodhya danced and sang to celebrate.",
+    "spoken": "All of Ayodhya danced and sang to celebrate.",
+    "hero": "back to painting P01, the whole celebration", "typed": ""}
+  ]},
+  {"take": "T04_close", "lines": [
+   {"id": 16, "text": "The king's wish had come true.",
+    "spoken": "The king's wish had come true.",
+    "hero": "pull back: the whole board", "typed": ""},
+   {"id": 17, "text": "Good things come to those who are patient.",
+    "spoken": "Good things come to those who are patient.",
+    "hero": "lesson card", "typed": "TODAY'S LESSON: BE PATIENT"},
+   {"id": 18, "text": "But who will teach these four princes to be brave? Find out next time!",
+    "spoken": "But who will teach these four princes to be brave? Find out next time!",
+    "hero": "next-episode card", "typed": "NEXT: EPISODE 2", "gap_after": 1.2}
+  ]}
+ ],
+ "fact_notes": [
+  "Source: Valmiki Ramayana, Bala Kanda (sargas 8 to 18). Retold simply for children aged 5 to 10.",
+  "Dasharatha, king of Ayodhya (Kosala) on the Sarayu river, had three chief queens: Kausalya, Kaikeyi and Sumitra, and no sons (Bala Kanda 8).",
+  "The ceremony was the Putrakameshti yajna, conducted by the sage Rishyasringa, after an Ashvamedha (Bala Kanda 14 to 15). Simplified here to 'a great fire ceremony'; Rishyasringa is not named, to keep the Short to one idea.",
+  "A radiant being rose from the fire carrying payasam in a golden vessel, sent by the gods (Bala Kanda 16).",
+  "Dasharatha divided it among the queens: Kausalya half, Sumitra a share twice, Kaikeyi a share (Bala Kanda 16). Simplified to 'shared it with his three queens'.",
+  "Sons: Rama to Kausalya, Bharata to Kaikeyi, the twins Lakshmana and Shatrughna to Sumitra (Bala Kanda 18).",
+  "The 'lesson' line is the channel's framing, not a claim from the text."
+ ]
+}
