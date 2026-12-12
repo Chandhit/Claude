@@ -3,3 +3,7 @@ ramayana/*/assets/photos/
 ramayana/*/assets/prepped/
 ramayana/*/out/
 ramayana/*/audio/
+
+# Python cache
+__pycache__/
+*.pyc
