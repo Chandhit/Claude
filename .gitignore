@@ -1,6 +1,6 @@
 # video build outputs and downloaded images (re-creatable)
 ramayana/*/assets/photos/
-ramayana/*/assets/prepped/
+ramayana/*/assets/prep/
 ramayana/*/out/
 ramayana/*/audio/
 
