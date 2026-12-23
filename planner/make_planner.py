@@ -27,8 +27,7 @@ PAGES = 176                   # same as MUJI: 88 sheets
 SECTION = 16                  # A5 pages per folded section (4 sheets of A4)
 MODE = sys.argv[1] if len(sys.argv) > 1 else "a4"      # a4, a5 (fold) or a5-pages
 A5_FOLD, A5 = MODE == "a5", MODE.startswith("a5")
-# the in-order A5 planner starts early, from the week of 23 December 2026
-START = dt.date(2026, 12, 23) if MODE == "a5-pages" else dt.date(YEAR, 1, 1)
+START = dt.date(2026, 12, 23)   # first day covered; weekly pages begin on its Monday
 SCALE = 0.5 ** 0.5 if A5 else 1
 GRID_MM = 5 / SCALE           # always 5 mm on paper
 MONTH_FEST, WEEK_FEST = (9.4, 11) if A5 else (7.5, 8.5)
