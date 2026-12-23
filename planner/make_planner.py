@@ -1,26 +1,37 @@
 #!/usr/bin/env python3
 """A4 printable 2027 planner, laid out after the MUJI A6 monthly/weekly diary.
 
-Needs: pip install reportlab ; apt-get install fonts-urw-base35
-Run:   python3 make_planner.py   ->  planner-2027-A4.pdf
+Needs: pip install reportlab pypdf ; apt-get install fonts-urw-base35
+Run:   python3 make_planner.py      ->  planner-2027-A4.pdf
+       python3 make_planner.py a5   ->  planner-2027-A5-fold.pdf
+The A5 file is A4 landscape: print double-sided, flip on SHORT edge, take the
+sheets four at a time, fold each set in half, and stack the 11 folded sections.
 Odd pages are right-hand pages; every spread is an even page plus the next odd one.
 """
 import calendar
 import datetime as dt
+import io
 import os
+import sys
 from reportlab.lib.colors import HexColor
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.units import mm
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfgen import canvas
+from pypdf import PdfReader, PdfWriter, Transformation
 from festivals import FESTIVALS
 
 YEAR = 2027
-GRID_MM = 5
+PAGES = 176                   # same as MUJI: 88 sheets
+SECTION = 16                  # A5 pages per folded section (4 sheets of A4)
+A5_FOLD = sys.argv[1:] == ["a5"]
+SCALE = 0.5 ** 0.5 if A5_FOLD else 1
+GRID_MM = 5 / SCALE           # always 5 mm on paper
+MONTH_FEST, WEEK_FEST = (9.4, 11) if A5_FOLD else (7.5, 8.5)
 INNER, OUTER = 12, 8          # binding-side and outside margins, mm
 W, H = 210, 297
 FONTS = "/usr/share/fonts"
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), f"planner-{YEAR}-A4.pdf")
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), f"planner-{YEAR}-{'A5-fold' if A5_FOLD else 'A4'}.pdf")
 
 INK, SOFT, SUN = HexColor("#4a4a4a"), HexColor("#6e6e6e"), HexColor("#a9a9a9")
 RULE, GRID, RED = HexColor("#8f8f8f"), HexColor("#cfcfca"), HexColor("#b5484a")
@@ -34,7 +45,9 @@ for name, f in (("Sans", "Regular"), ("Sans-Bold", "Bold")):
     pdfmetrics.registerTypeFace(face)
     pdfmetrics.registerFont(pdfmetrics.Font(name, face.name, "WinAnsiEncoding"))
 
-c = canvas.Canvas(OUT, pagesize=A4)
+buf = io.BytesIO()
+c = canvas.Canvas(buf, pagesize=(A4[0] * SCALE, A4[1] * SCALE))
+c.scale(SCALE, SCALE)
 c.setTitle(f"{YEAR} Monthly and Weekly Planner (A4)")
 page = 1
 
@@ -69,6 +82,8 @@ def next_page():
     global page
     c.showPage()
     page += 1
+    if page <= PAGES:                         # otherwise save() adds a stray page
+        c.scale(SCALE, SCALE)
 
 
 def edges():
@@ -77,9 +92,9 @@ def edges():
 
 
 def grid_page():
-    for i in range(1, W // GRID_MM):
+    for i in range(1, int(W / GRID_MM - .01) + 1):
         line(i * GRID_MM, 0, i * GRID_MM, H, 0.3, GRID)
-    for i in range(1, H // GRID_MM + 1):
+    for i in range(1, int(H / GRID_MM - .01) + 1):
         line(0, i * GRID_MM, W, i * GRID_MM, 0.3, GRID)
     next_page()
 
@@ -188,9 +203,9 @@ def month_spread(month):
                 text(x + 2.2, y + 7.8, d.day, 19, SUN if wd == 6 else INK, light=.02)
                 yy = y + 5
                 for f in FESTIVALS.get(d, []):
-                    for ln in wrap(f, 7.5, cw - 14):
-                        text(x + 12.5, yy, ln, 7.5, RED)
-                        yy += 3.2
+                    for ln in wrap(f, MONTH_FEST, cw - 13.5):
+                        text(x + 12.5, yy, ln, MONTH_FEST, RED)
+                        yy += MONTH_FEST * .43
                     yy += .8
         next_page()
 
@@ -216,7 +231,7 @@ def week_spread(mon):
         text(cx, y + 15.8, d.day, 22.5, ink, "c", light=.025)
         line(cx - 4.9, y + 17.3, cx + 4.9, y + 17.3, .4, SUN if i == 6 else RULE)
         text(cx, y + 22.6, DAYS[i], 11.5, ink, "c", light=.015)
-        text(x0 + 18.5, y + 5, " · ".join(FESTIVALS.get(d, [])), 8.5, RED)
+        text(x0 + 18.5, y + 5, " · ".join(FESTIVALS.get(d, [])), WEEK_FEST, RED)
     next_page()
     grid_page()
 
@@ -232,7 +247,27 @@ while mon.year <= YEAR:
     week_spread(mon)
     mon += dt.timedelta(7)
 first_notes = page
-while page <= first_notes + 19 or (page - 1) % 4:   # about 20 note pages, whole A4 sheets
+while page <= PAGES:                          # grid note pages to the end
     grid_page()
 c.save()
-print(OUT, page - 1, "pages; notes start on", first_notes)
+
+if A5_FOLD:
+    src = PdfReader(buf).pages
+    out = PdfWriter()
+    half = A4[1] / 2
+    for base in range(0, PAGES, SECTION):
+        for s in range(0, SECTION // 2, 2):
+            # front then back of one sheet, as (left, right) page numbers in the section
+            for left, right in ((SECTION - s, 1 + s), (2 + s, SECTION - 1 - s)):
+                side = out.add_blank_page(A4[1], A4[0])
+                side.merge_page(src[base + left - 1])
+                side.merge_transformed_page(src[base + right - 1], Transformation().translate(half, 0))
+    out.compress_identical_objects()
+    for side in out.pages:
+        side.compress_content_streams()
+    out.add_metadata({"/Title": f"{YEAR} Monthly and Weekly Planner (A5, fold)"})
+    out.write(OUT)
+else:
+    with open(OUT, "wb") as f:
+        f.write(buf.getvalue())
+print(OUT, PAGES, "pages; notes start on", first_notes)
