@@ -4,7 +4,8 @@
 Needs: pip install reportlab pypdf ; apt-get install fonts-urw-base35
 Run:   python3 make_planner.py      ->  planner-2027-A4.pdf
        python3 make_planner.py a5   ->  planner-2027-A5-fold.pdf
-The A5 file is A4 landscape: print double-sided, flip on SHORT edge, take the
+       python3 make_planner.py a5-pages  ->  planner-2027-A5-in-order.pdf
+The A5 fold file is A4 landscape: print double-sided, flip on SHORT edge, take the
 sheets four at a time, fold each set in half, and stack the 11 folded sections.
 Odd pages are right-hand pages; every spread is an even page plus the next odd one.
 """
@@ -24,14 +25,15 @@ from festivals import FESTIVALS
 YEAR = 2027
 PAGES = 176                   # same as MUJI: 88 sheets
 SECTION = 16                  # A5 pages per folded section (4 sheets of A4)
-A5_FOLD = sys.argv[1:] == ["a5"]
-SCALE = 0.5 ** 0.5 if A5_FOLD else 1
+MODE = sys.argv[1] if len(sys.argv) > 1 else "a4"      # a4, a5 (fold) or a5-pages
+A5_FOLD, A5 = MODE == "a5", MODE.startswith("a5")
+SCALE = 0.5 ** 0.5 if A5 else 1
 GRID_MM = 5 / SCALE           # always 5 mm on paper
-MONTH_FEST, WEEK_FEST = (9.4, 11) if A5_FOLD else (7.5, 8.5)
+MONTH_FEST, WEEK_FEST = (9.4, 11) if A5 else (7.5, 8.5)
 INNER, OUTER = 12, 8          # binding-side and outside margins, mm
 W, H = 210, 297
 FONTS = "/usr/share/fonts"
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), f"planner-{YEAR}-{'A5-fold' if A5_FOLD else 'A4'}.pdf")
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), f"planner-{YEAR}-{ {'a4': 'A4', 'a5': 'A5-fold', 'a5-pages': 'A5-in-order'}[MODE] }.pdf")
 
 INK, SOFT, SUN = HexColor("#4a4a4a"), HexColor("#6e6e6e"), HexColor("#a9a9a9")
 RULE, GRID, RED = HexColor("#8f8f8f"), HexColor("#cfcfca"), HexColor("#b5484a")
