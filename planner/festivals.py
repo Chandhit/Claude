@@ -7,8 +7,9 @@ from datetime import date
 
 _LIST = """
 01-01 New Year's Day
-01-14 Lohri
+01-14 Bhogi; Lohri
 01-15 Makar Sankranti; Pongal
+01-16 Kanuma
 01-26 Republic Day
 02-11 Vasant Panchami
 03-06 Maha Shivaratri
@@ -44,6 +45,7 @@ _LIST = """
 10-29 Diwali (Lakshmi Puja)
 10-30 Karthika Masam begins; Govardhan Puja
 10-31 Bhai Dooj
+11-02 Nagula Chavithi
 11-04 Chhath Puja
 11-14 Karthika Pournami; Guru Nanak Jayanti
 12-25 Christmas
