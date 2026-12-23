@@ -1,4 +1,4 @@
-"""Festival dates for 2027 (New Delhi).
+"""Festival dates for 2027, plus late December 2026 (New Delhi).
 
 Checked against Drik Panchang listings where they could be found, and against
 sunrise/sunset tithis calculated for New Delhi. Eid dates depend on the moon.
@@ -55,3 +55,4 @@ FESTIVALS = {}
 for _row in _LIST.strip().splitlines():
     _d, _names = _row.split(" ", 1)
     FESTIVALS[date(2027, int(_d[:2]), int(_d[3:]))] = [n.strip() for n in _names.split(";")]
+FESTIVALS[date(2026, 12, 25)] = ["Christmas"]

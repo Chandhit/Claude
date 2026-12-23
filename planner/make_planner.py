@@ -27,6 +27,8 @@ PAGES = 176                   # same as MUJI: 88 sheets
 SECTION = 16                  # A5 pages per folded section (4 sheets of A4)
 MODE = sys.argv[1] if len(sys.argv) > 1 else "a4"      # a4, a5 (fold) or a5-pages
 A5_FOLD, A5 = MODE == "a5", MODE.startswith("a5")
+# the in-order A5 planner starts early, from the week of 23 December 2026
+START = dt.date(2026, 12, 23) if MODE == "a5-pages" else dt.date(YEAR, 1, 1)
 SCALE = 0.5 ** 0.5 if A5 else 1
 GRID_MM = 5 / SCALE           # always 5 mm on paper
 MONTH_FEST, WEEK_FEST = (9.4, 11) if A5 else (7.5, 8.5)
@@ -176,8 +178,8 @@ def wrap(s, size, width):
     return lines
 
 
-def month_spread(month):
-    weeks = CAL.monthdatescalendar(YEAR, month)
+def month_spread(year, month):
+    weeks = CAL.monthdatescalendar(year, month)
     top, row = 19, 45
     for side in (0, 1):
         x0, x1 = edges()
@@ -187,6 +189,8 @@ def month_spread(month):
             text(x0, 16.2, month, 43, INK, light=.025)
             off = pdfmetrics.stringWidth(str(month), "Sans", 43) / mm + 3
             text(x0 + off, 16.2, calendar.month_name[month], 16, INK, light=.02)
+            if year != YEAR:                  # tell it apart from the same month in YEAR
+                text(x0 + off, 9.3, year, 11, SOFT)
         for i in range(5):
             line(x0 + cw * i, top, x0 + cw * i, top + 6 * row)
         for r in range(7):
@@ -242,9 +246,11 @@ cover()
 next_page()                                   # inside front cover, blank
 three_years()
 year_plan()
+for m in range(START.month if START.year < YEAR else 13, 13):
+    month_spread(START.year, m)
 for m in range(1, 13):
-    month_spread(m)
-mon = dt.date(YEAR, 1, 1) - dt.timedelta(dt.date(YEAR, 1, 1).weekday())
+    month_spread(YEAR, m)
+mon = START - dt.timedelta(START.weekday())
 while mon.year <= YEAR:
     week_spread(mon)
     mon += dt.timedelta(7)
